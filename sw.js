@@ -1,5 +1,5 @@
 /* Çevrimdışı çalışma: uygulama dosyalarını önbelleğe alır */
-const ONBELLEK = 'protez-el-v2';
+const ONBELLEK = 'protez-el-v3';
 const DOSYALAR = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png', 'favicon-32.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(ONBELLEK).then(c => c.addAll(DOSYALAR)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n !== ONBELLEK).map(n => caches.delete(n)))).then(() => self.clients.claim())); });
