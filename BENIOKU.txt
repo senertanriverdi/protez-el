@@ -1,0 +1,9 @@
+PROTEZ EL SIMULATORU - KURULABILIR UYGULAMA (PWA)
+
+Bu klasordeki dosyalar GitHub Pages'e yuklenince tablette/telefonda
+logolu bir uygulama olarak kurulur ve internetsiz calisir.
+
+Dosyalar: index.html, manifest.webmanifest, sw.js, icon-*.png,
+apple-touch-icon.png, favicon-32.png  (hepsi ayni klasorde kalmali)
+
+Not: Bu surumde kaydettigin parca konumlari yalnizca o cihazda saklanir.
