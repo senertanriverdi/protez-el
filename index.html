@@ -145,21 +145,6 @@ input[type=range] { width: 100%; accent-color: var(--accent); }
   select { font-size: 16px; }
 }
 @media (max-width: 420px) { .gestures { grid-template-columns: repeat(2, minmax(0, 1fr)); } .row { grid-template-columns: 96px minmax(0, 1fr) 62px; } }
-
-/* indirme kartı: seri konsolun altında */
-.dlbtn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 12px 18px; font-weight: 600; font-size: 15px;
-  background: var(--accent); color: var(--surface); border: 1px solid var(--accent); }
-.dlbtn svg { width: 18px; height: 18px; }
-.dlpanel { display: flex; flex-direction: column; gap: 10px; border-top: 1px solid var(--line); padding-top: 10px; }
-.dlpanel[hidden] { display: none; }
-.dlpanel h3 { margin: 0; font-size: 15px; }
-.dlpanel h4 { margin: 4px 0 0; font-size: 13px; color: var(--muted); font-weight: 600; }
-.dlpanel ol { margin: 0; padding-left: 20px; font-size: 13.5px; display: flex; flex-direction: column; gap: 4px; }
-.dlpanel .url { font: 12px var(--f-mono); background: var(--stage); border: 1px solid var(--line); border-radius: 7px; padding: 6px 8px; overflow-wrap: anywhere; user-select: all; }
-.dlpanel button { padding: 10px 12px; }
-.dlpanel .msg { font-size: 12.5px; color: var(--muted); margin: 0; min-height: 1em; }
-.dlhead { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-.dlhead button { padding: 4px 10px; }
 </style>
 
 </head><body>
@@ -288,52 +273,14 @@ input[type=range] { width: 100%; accent-color: var(--accent); }
       </form>
       <p class="note">Komutlar firmware'deki komut.c ile aynıdır: G, P, F, H, C, S, L, X, ?</p>
     </div>
-
-    <div class="card">
-      <h2>Uygulamayı indir</h2>
-<button type="button" class="dlbtn" id="dlBtn" aria-controls="dlPanel">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
-  <span id="dlLabel">İndir</span>
-</button>
-<p class="note" id="dlVer">Sürüm 4 · 08.12.2026</p>
-<div class="dlpanel" id="dlPanel" hidden>
-  <div class="dlhead"><h3 id="dlTitle">Ana ekrana ekle</h3><button type="button" id="dlClose" aria-label="Kapat">×</button></div>
-  <ol id="dlSteps"></ol>
-  <p class="msg" id="dlMsg" aria-live="polite"></p>
-</div>
-    </div>
   </aside>
 </div>
 
 
 
 <script>
+/* çevrimdışı çalışma kaydı (ana ekrana eklenen kısayol internetsiz de açılır) */
 {
-const btn = document.getElementById('dlBtn'), panel = document.getElementById('dlPanel'), msg = document.getElementById('dlMsg');
-const ol = document.getElementById('dlSteps'), label = document.getElementById('dlLabel');
-const ua = navigator.userAgent || '';
-const ios = /iPad|iPhone|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
-const kurulu = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
-let istem = null;
-window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); istem = e; label.textContent = 'Uygulamayı yükle'; });
-window.addEventListener('appinstalled', () => { istem = null; label.textContent = 'Yüklendi'; adimlar(['Uygulama ana ekrana eklendi. Simgesinden açabilirsin.']); panel.hidden = false; });
-function adimlar(list) { ol.textContent = ''; list.forEach(t => { const li = document.createElement('li'); li.textContent = t; ol.appendChild(li); }); }
-if (kurulu()) { label.textContent = 'Uygulama kurulu'; }
-btn.addEventListener('click', async () => {
-  msg.textContent = '';
-  if (kurulu()) { adimlar(['Uygulama zaten kurulu; şu an onun içindesin.']); panel.hidden = false; return; }
-  if (istem) {
-    istem.prompt();
-    try { const r = await istem.userChoice; msg.textContent = r.outcome === 'accepted' ? 'Kuruluyor; simge ana ekranda görünecek.' : 'Kurulum iptal edildi.'; } catch (e) {}
-    istem = null; label.textContent = 'İndir'; panel.hidden = false; adimlar([]);
-    return;
-  }
-  adimlar(ios
-    ? ['Bu sayfayı Safari\'de aç (başka tarayıcıda değil).', 'Paylaş düğmesine (yukarı oklu kare) dokun.', '"Ana Ekrana Ekle" → "Ekle". Logolu simge ana ekrana gelir.']
-    : ['Bu sayfayı Chrome\'da aç.', 'Sağ üstteki ⋮ menüsü → "Uygulamayı yükle" veya "Ana ekrana ekle".', '"Yükle"ye bas. Logolu simge ana ekrana gelir.']);
-  panel.hidden = false;
-});
-document.getElementById('dlClose').addEventListener('click', () => { panel.hidden = true; });
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
   window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(() => {}); });
 }
