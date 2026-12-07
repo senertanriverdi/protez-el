@@ -295,6 +295,7 @@ input[type=range] { width: 100%; accent-color: var(--accent); }
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
   <span id="dlLabel">İndir</span>
 </button>
+<p class="note" id="dlVer">Sürüm 4 · 08.12.2026</p>
 <div class="dlpanel" id="dlPanel" hidden>
   <div class="dlhead"><h3 id="dlTitle">Ana ekrana ekle</h3><button type="button" id="dlClose" aria-label="Kapat">×</button></div>
   <ol id="dlSteps"></ol>
@@ -334,7 +335,7 @@ btn.addEventListener('click', async () => {
 });
 document.getElementById('dlClose').addEventListener('click', () => { panel.hidden = true; });
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-  window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); });
+  window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(() => {}); });
 }
 }
 </script>
